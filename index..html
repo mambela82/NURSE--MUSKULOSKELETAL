@@ -1,0 +1,269 @@
+
+<<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pengkajian Sistem Muskuloskeletal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; background:#f5f7fa; }
+    .card { margin-bottom: 1rem; }
+    .alert-critical { border: 2px solid #dc3545; background: #fff5f5; }
+    .section-title { font-weight: bold; margin-bottom: .5rem; }
+    .body-map {
+      border: 2px dashed #999;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #777;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container my-4">
+  <h3 class="text-center mb-4">Aplikasi Web Pengkajian Sistem Muskuloskeletal</h3>
+
+  <!-- DATA IDENTITAS -->
+  <div class="card">
+    <div class="card-header section-title">I. Data Identitas & Petugas</div>
+    <div class="card-body row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Nama Pasien</label>
+        <input type="text" class="form-control" id="nama">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">No Rekam Medis</label>
+        <input type="text" class="form-control" id="rm">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Tanggal / Jam Masuk</label>
+        <input type="datetime-local" class="form-control" id="tgl">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Tanggal / Jam Pengkajian</label>
+        <input type="datetime-local" class="form-control" id="tglKajian">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Nama Perawat / Pengkaji</label>
+        <input type="text" class="form-control" id="pengkaji">
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- TTV -->
+  <div class="card">
+    <div class="card-header section-title">II. Tanda-Tanda Vital</div>
+    <div class="card-body row g-3">
+      <div class="col-md-2"><input type="number" class="form-control" placeholder="TD Sistol" id="tds"></div>
+      <div class="col-md-2"><input type="number" class="form-control" placeholder="TD Diastol" id="tdd"></div>
+      <div class="col-md-2"><input type="number" class="form-control" placeholder="Nadi" id="nadi"></div>
+      <div class="col-md-2"><input type="number" class="form-control" placeholder="RR" id="rr"></div>
+      <div class="col-md-2"><input type="number" step="0.1" class="form-control" placeholder="Suhu" id="suhu"></div>
+      <div class="col-md-2"><input type="number" class="form-control" placeholder="SpO2" id="spo2"></div>
+    </div>
+  </div>
+
+  <!-- BODY MAP -->
+  <div class="card">
+    <div class="card-header section-title">III. Pemeriksaan Fisik & Body Map</div>
+    <div class="card-body">
+      <div class="body-map mb-3 text-center" id="bodyMap">
+  <img 
+    src="https://i.imgur.com/8QZQZQZ.png"
+    alt="Body Map Manusia"
+    class="img-fluid"
+    style="max-height:240px; cursor:pointer;"
+  >
+  <div class="small text-muted mt-2">
+    Klik gambar tubuh untuk menandai lokasi cedera
+  </div>
+</div>
+
+
+      <!-- Modal Body Map -->
+      <div class="modal fade" id="bodyMapModal" tabindex="-1">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Tandai Lokasi Cedera</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <label class="form-label">Lokasi Tubuh</label>
+              <input type="text" class="form-control mb-2" id="lokasiTubuh" placeholder="Contoh: Lengan kanan">
+
+              <label class="form-label">Jenis Cedera</label>
+              <select class="form-select" id="jenisCedera">
+                <option value="">-- Pilih --</option>
+                <option value="Perdarahan">Perdarahan</option>
+                <option value="Luka Fraktur">Luka Fraktur</option>
+                <option value="Dislokasi">Dislokasi</option>
+              </select>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+              <button type="button" class="btn btn-danger" onclick="simpanBodyMap()">Simpan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-4">
+          <strong>LOOK</strong><br>
+          <input type="checkbox"> Deformitas<br>
+          <input type="checkbox"> Edema<br>
+          <input type="checkbox"> Luka<br>
+          <input type="checkbox"> <strong>Perdarahan</strong><br>
+        </div>
+        <div class="col-md-4">
+          <strong>FEEL</strong><br>
+          <input type="checkbox"> Nyeri Tekan<br>
+          <input type="checkbox"> Krepitasi<br>
+          <input type="checkbox"> Akral Dingin
+        </div>
+        <div class="col-md-4">
+          <strong>MOVE</strong><br>
+          <input type="checkbox"> ROM Terbatas<br>
+          <input type="checkbox"> Nyeri saat digerakkan
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEUROVASKULER -->
+  <div class="card">
+    <div class="card-header section-title">IV. Monitoring Neurovaskuler</div>
+    <div class="card-body">
+      <select class="form-select mb-2" id="crt">
+        <option value="">CRT</option>
+        <option value="normal">&lt; 2 detik</option>
+        <option value="panjang">&gt; 2 detik</option>
+      </select>
+      <select class="form-select mb-2" id="pain">
+        <option value="">Nyeri</option>
+        <option value="terkontrol">Terkontrol</option>
+        <option value="hebat">Nyeri Hebat</option>
+      </select>
+      <select class="form-select mb-2" id="paresthesia">
+        <option value="">Paresthesia</option>
+        <option value="tidak">Tidak</option>
+        <option value="ya">Ya</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ALERT KRITIS -->
+  <div class="card alert-critical d-none" id="alertBox">
+    <div class="card-body text-danger">
+      ⚠️ <strong>WASPADA SINDROM KOMPARTEMEN</strong><br>
+      Segera lapor DPJP & lakukan tindakan sesuai SPO.
+    </div>
+  </div>
+
+  <!-- BUTTON -->
+  <div class="text-end">
+    <button class="btn btn-primary" onclick="cekAlert()">💾 Simpan & Cek</button>
+    <button class="btn btn-success ms-2" onclick="exportPDF()">📄 Ekspor PDF</button>
+  </div>
+
+  <!-- RIWAYAT BODY MAP -->
+  <div class="card mt-4">
+    <div class="card-header section-title">Riwayat Body Map Pasien</div>
+    <div class="card-body" id="riwayatBodyMap">
+      <em>Belum ada data</em>
+    </div>
+  </div>
+</div>
+
+<script>
+let bodyMapData = JSON.parse(localStorage.getItem('bodyMapData')) || [];
+
+// klik body map
+const bodyMap = document.getElementById('bodyMap');
+bodyMap.addEventListener('click', () => {
+  const modal = new bootstrap.Modal(document.getElementById('bodyMapModal'));
+  modal.show();
+});
+
+function simpanBodyMap() {
+  const lokasi = document.getElementById('lokasiTubuh').value;
+  const jenis = document.getElementById('jenisCedera').value;
+
+  if (!lokasi || !jenis) {
+    alert('Lengkapi lokasi dan jenis cedera');
+    return;
+  }
+
+  bodyMapData.push({ lokasi, jenis });
+
+  // tampilkan ringkasan
+  // simpan ke database lokal (localStorage)
+  localStorage.setItem('bodyMapData', JSON.stringify(bodyMapData));
+
+  bodyMap.innerHTML = bodyMapData.map((d, i) =>
+    `${i + 1}. ${d.lokasi} - <strong>${d.jenis}</strong>`
+  ).join('<br>');
+
+  bootstrap.Modal.getInstance(document.getElementById('bodyMapModal')).hide();
+
+  document.getElementById('lokasiTubuh').value = '';
+  document.getElementById('jenisCedera').value = '';
+}
+
+function cekAlert() {
+  const crt = document.getElementById('crt').value;
+  const pain = document.getElementById('pain').value;
+  const pare = document.getElementById('paresthesia').value;
+  const alertBox = document.getElementById('alertBox');
+
+  const alertKompartemen = (crt === 'panjang' && pain === 'hebat' && pare === 'ya');
+  const adaFraktur = bodyMapData.some(d => d.jenis === 'Luka Fraktur');
+  const adaPerdarahan = bodyMapData.some(d => d.jenis === 'Perdarahan');
+
+  if (alertKompartemen || (adaFraktur && adaPerdarahan)) {
+    alertBox.classList.remove('d-none');
+    alertBox.innerHTML = '⚠️ <strong>ALERT KRITIS</strong><br>' +
+      (alertKompartemen ? 'Curiga <strong>Sindrom Kompartemen</strong><br>' : '') +
+      ((adaFraktur && adaPerdarahan) ? 'Fraktur disertai <strong>Perdarahan</strong><br>' : '') +
+      'Segera lapor DPJP & lakukan tindakan sesuai SPO.';
+  } else {
+    alertBox.classList.add('d-none');
+  }
+
+  tampilkanRiwayat();
+}
+
+function tampilkanRiwayat() {
+  const riwayat = document.getElementById('riwayatBodyMap');
+  if (bodyMapData.length === 0) {
+    riwayat.innerHTML = '<em>Belum ada data</em>';
+    return;
+  }
+  riwayat.innerHTML = bodyMapData.map((d, i) =>
+    `${i + 1}. ${d.lokasi} - <strong>${d.jenis}</strong>`
+  ).join('<br>');
+}
+
+function exportPDF() {
+  const konten = document.body.innerHTML;
+  const win = window.open('', '', 'height=700,width=900');
+  win.document.write('<html><head><title>Rekam Medis Muskuloskeletal</title>');
+  win.document.write('<style>body{font-family:Arial;font-size:12px;} h3{text-align:center;}</style>');
+  win.document.write('</head><body>');
+  win.document.write('<h3>Pengkajian Sistem Muskuloskeletal</h3>');
+  win.document.write(konten);
+  win.document.write('</body></html>');
+  win.document.close();
+  win.print();
+}
+</script>
+
+</body>
+</html>
+
